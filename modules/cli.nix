@@ -26,6 +26,7 @@
       nodejs
       ruby
       exercism
+      yq-go
     ];
 
     programs.bat.enable = true;
