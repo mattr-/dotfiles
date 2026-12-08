@@ -26,6 +26,9 @@
       autoconf
       stdenv.cc
       shellcheck
+      diff-so-fancy
+      delta
+      tmux
 
       imagemagick
 
