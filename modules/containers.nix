@@ -14,4 +14,11 @@
 
 
   };
+
+  flake.modules.homeManager.containers = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      kubectl
+      kustomize
+    ];
+  };
 }
