@@ -19,7 +19,7 @@
       ]);
     };
 
-  flake.modules.homeManager.developer = { config, pkgs, lib, ... }: {
+  flake.modules.homeManager.developer = { pkgs, ... }: {
     home.packages = with pkgs; [
       gnumake
       automake
@@ -35,8 +35,6 @@
       mermaid-cli
       ast-grep
       tree-sitter
-    ] ++ lib.optionals config.gui.enable [
-      brightnessctl
     ];
   };
 }

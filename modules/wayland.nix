@@ -6,6 +6,7 @@
 
       environment.systemPackages = with pkgs; [
         awww
+        brightnessctl
         cliphist
         swayosd
         waybar
