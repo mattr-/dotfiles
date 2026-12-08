@@ -193,11 +193,12 @@ Example skeleton for a new module:
 | `bluetooth.nix` | Bluetooth with bluez5-experimental and enhanced settings | nixos |
 | `boot.nix` | systemd-boot + EFI defaults | nixos |
 | `cli.nix` | vim (system), CLI tools + program enables | nixos, darwin, homeManager |
-| `containers.nix` | Podman container backend with Docker compatibility and NVIDIA support | nixos |
+| `cloud.nix` | Cloud CLIs (AWS CLI, Azure CLI, devcontainer) | homeManager |
+| `containers.nix` | Podman container backend with Docker compatibility and NVIDIA support (system); kubectl and kustomize (user) | nixos, homeManager |
 | `desktop-apps.nix` | Desktop applications via NixOS packages and Darwin Homebrew casks | nixos, darwin |
 | `desktop-integration.nix` | Linux desktop cursor, GTK theming, XDG user directories, and default application associations | homeManager |
 | `display.nix` | Shared display scale option bridged from NixOS to home-manager | nixos, homeManager |
-| `developer.nix` | Build tools, GUI apps (ghostty, wezterm), fonts, screenshots, document tools | homeManager |
+| `developer.nix` | Build tools, diff and terminal tools (diff-so-fancy, delta, tmux), GUI apps (ghostty, wezterm), document tools | nixos, homeManager |
 | `neovim.nix` | Neovim with vi/vim aliases, set as default editor | homeManager |
 | `firewall.nix` | nftables firewall; default deny input, allow established + SSH (port 22) | nixos |
 | `flatpak.nix` | Flatpak via nix-flatpak (Signal) | nixos |
