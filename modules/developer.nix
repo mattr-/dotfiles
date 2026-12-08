@@ -24,9 +24,7 @@
       gnumake
       automake
       autoconf
-      gcc
-      libgcc
-
+      stdenv.cc
       shellcheck
 
       imagemagick
