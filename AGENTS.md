@@ -255,7 +255,7 @@ Example skeleton for a new module:
 | `hosts/slugworth/_disko.nix` | Disk partitioning: GPT, ESP, btrfs subvolumes (manually imported by slugworth.nix) | (not auto-imported) |
 | `hosts/example-nixos.nix` | Template NixOS host with GRUB + ext4 | `nixosConfigurations.example-nixos` |
 | `hosts/example-darwin.nix` | Template nix-darwin host for Apple Silicon | `darwinConfigurations.example-darwin` |
-| `hosts/gloop.nix` | Apple Silicon Darwin host without home-manager integration | `darwinConfigurations.gloop` |
+| `hosts/gloop.nix` | Apple Silicon Darwin host with home-manager integration | `darwinConfigurations.gloop` |
 | `hosts/mattr-home.nix` | Standalone home-manager profile for Linux user mattr- | `homeConfigurations.mattr-` |
 | `hosts/devcontainer-home.nix` | Standalone home-manager profile for devcontainers (uses `--impure`) | `homeConfigurations.devcontainer` |
 
