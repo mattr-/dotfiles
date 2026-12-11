@@ -1,0 +1,98 @@
+#+title: Emacs Config
+#+author: Matt Rogers
+#+email: codemattr@gmail.com
+#+language: en
+#+startup: content indent
+#+PROPERTY: header-args:emacs-lisp :shebang ";; -*- lexical-binding: t -*-" :tangle-mode o644
+
+This is my emacs configuration. There are many like it, but this one is mine.
+It is a poor attempt to try to keep myself honest and document my config as I
+go so that I am more deliberate about what I include here and what I don't.
+
+If you read other emacs configs, you'll likely find things from other configs
+here such as DOOM, Spacemacs, Sacha Chua, and Prot. Many thanks to them and
+others in the emacs community for being awesome and sharing their setups.
+
+* ==early-init.el==
+
+First, we'll turn off the majority of the emacs chrome by default.
+
+#+begin_src emacs-lisp :tangle "early-init.el"
+(tool-bar-mode -1) ;; no toolbars
+(menu-bar-mode -1) ;; no menubars
+(scroll-bar-mode -1) ;; no scroll bars
+(tooltip-mode -1) ;; no tooltips
+#+end_src
+
+Then, we prevent some default startup messages and display a short message.
+
+#+begin_src emacs-lisp :tangle "early-init.el"
+(setq inhibit-splash-screen t
+      inhibit-startup-screen t
+      inhibit-startup-echo-area-message user-login-name
+      initial-scratch-message ";; ready\n\n")
+#+end_src
+
+** Faster Startup Tweaks
+
+Then there are some garbage collection tweaks. Admittedly, I have simply cargo culted these around through the years after reading a post about improving emacs startup time many years ago, but there are some reddit posts that I found - [[https://www.reddit.com/r/emacs/comments/3kqt6e/2_easy_little_known_steps_to_speed_up_emacs_start/][1]] and [[https://www.reddit.com/r/emacs/comments/y92y4b/tramp_users_slowness_got_you_down_check/][2]] that help explain some of these things
+
+#+begin_src emacs-lisp :tangle "early-init.el"
+(let ((mattr-/file-name-handler-alist file-name-handler-alist)
+      (mattr-/vc-handled-backends vc-handled-backends))
+  (setq gc-cons-threshold most-positive-fixnum
+        gc-cons-percentage 0.5
+        file-name-handler-alist nil
+        vc-handled-backends nil)
+  (add-hook 'emacs-startup-hook
+            (lambda ()
+              (setq gc-cons-threshold (* 1024 1024 16)
+                    gc-cons-percentage 0.1
+                    vc-handled-backends mattr-/vc-handled-backends
+                    file-name-handler-alist (delete-dups (append file-name-handler-alist mattr-/file-name-handler-alist))))))
+#+end_src
+
+** Initial Colorscheme settings
+
+I'm a dark colorscheme guy, so here, we set some default dark colors because emacs will always load a light theme and I don't want a flashbang going off on my screen
+
+#+begin_src emacs-lisp :tangle "early-init.el"
+(set-face-attribute 'default nil :background "#000000" :foreground "#ffffff")
+#+end_src
+
+
+* == init.el ==
+
+Just gonna dump some settings I want in here
+#+begin_src emacs-lisp :tangle "init.el"
+(fset 'yes-or-no-p 'y-or-n-p) ; `y` and `n` instead of `yes` and `no`
+(setq line-number-mode t) ;; line numbers in the status bar
+(setq column-number-mode t) ;; column numbers in the status bar
+(setq sentence-end-double-space nil) ;; single spaced sentences
+(show-paren-mode t) ;; highlight parens after you type/navigate over them
+(setq-default indent-tabs-mode nil) ;; Spaces for indentation by default
+#+end_src
+
+
+** Package Settings
+
+Add a MELPA channel so I can install some packages from there
+
+#+begin_src emacs-lisp :tangle "early-init.el"
+(add-to-list 'package-archives '("melpa-snapshots" . "https://snapshots.melpa.org/packages/") t)
+#+end_src
+
+** Themeing
+Whether Terminal or GUI emacs, I want a good theme. doom-themes will work for now
+#+begin_src emacs-lisp :tangle "init.el"
+(use-package doom-themes
+  :ensure t
+  :init
+    (setq doom-themes-enable-bold t
+          doom-themes-enable-italic t)
+  :config
+    (load-theme 'doom-one t)
+    (doom-themes-visual-bell-config) ; flash mode line on error
+    (doom-themes-org-config) ; improve org-mode native fontification
+)
+#+end_src
