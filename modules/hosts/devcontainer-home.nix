@@ -21,6 +21,7 @@ in
           gui.enable = false;
           user.name = username;
           user.home = homeDirectory;
+          home.packages = [ pkgs.emacs-unstable-nox ];
         }
       ];
     };

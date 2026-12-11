@@ -199,6 +199,7 @@ Example skeleton for a new module:
 | `desktop-integration.nix` | Linux desktop cursor, GTK theming, XDG user directories, and default application associations | homeManager |
 | `display.nix` | Shared display scale option bridged from NixOS to home-manager | nixos, homeManager |
 | `developer.nix` | Build tools, diff and terminal tools (diff-so-fancy, delta, tmux), GUI apps (ghostty, wezterm), document tools | nixos, homeManager |
+| `emacs.nix` | Emacs packages for NixOS and Darwin with a Darwin launchd server | nixos, darwin |
 | `neovim.nix` | Neovim with vi/vim aliases, set as default editor | homeManager |
 | `firewall.nix` | nftables firewall; default deny input, allow established + SSH (port 22) | nixos |
 | `flatpak.nix` | Flatpak via nix-flatpak (Signal) | nixos |
@@ -220,7 +221,7 @@ Example skeleton for a new module:
 | `nix-ld.nix` | nix-ld for running unpatched dynamic binaries | nixos |
 | `nix.nix` | Nix (latest), flakes, trusted users, GC, registry, nh | nixos, darwin, homeManager |
 | `ollama.nix` | Opt-in Ollama server with GPU-specific package selection | nixos |
-| `overlays.nix` | Nixpkgs overlays for Emacs and other custom packages | nixos, flake output |
+| `overlays.nix` | Nixpkgs overlays for Emacs and other custom packages | nixos, darwin, flake output |
 | `sddm.nix` | SDDM display manager with astronaut theme; gated behind `gui.enable` | nixos |
 | `speaches.nix` | Opt-in CUDA speech-to-text container service | nixos |
 | `ssh.nix` | OpenSSH server (key-only, no root login) + SSH agent (system); SSH client config with 1Password include (user) | nixos, homeManager |

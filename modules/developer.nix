@@ -4,13 +4,10 @@
     let
       ghostscript = if config.gui.enable then pkgs.ghostscript
         else pkgs.ghostscript_headless;
-      emacs = if config.gui.enable then pkgs.emacs-unstable-pgtk
-        else pkgs.emacs-unstable-nox;
     in
     {
       environment.systemPackages = [
         ghostscript
-        emacs
       ] ++ lib.optionals config.gui.enable (with pkgs; [
         ghostty
         wezterm
