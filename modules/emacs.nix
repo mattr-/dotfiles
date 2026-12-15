@@ -7,7 +7,7 @@
     ];
   };
 
-  flake.modules.darwin.emacs = { config, pkgs, ... }: {
+  flake.modules.darwin.emacs = { config, lib, pkgs, ... }: {
     environment.systemPackages = [
       pkgs.emacs-unstable
     ];
@@ -21,6 +21,11 @@
     };
 
     launchd.user.agents.emacs.serviceConfig = {
+      ProgramArguments = lib.mkForce [
+        "${config.services.emacs.package}/bin/${config.services.emacs.exec}"
+        "--init-directory=/Users/${config.username}/.config/emacs"
+        "--fg-daemon"
+      ];
       StandardOutPath = "/Users/${config.username}/Library/Logs/emacs-server.out.log";
       StandardErrorPath = "/Users/${config.username}/Library/Logs/emacs-server.err.log";
     };
