@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "skills": {
+    "reflect": {
+      "source": "github/reflect-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/github/reflect-skill.git",
+      "skillPath": "skills/reflect/SKILL.md",
+      "skillFolderHash": "e7b049f67ce86f8b7be8ca44c8fb860ae70b2aaf",
+      "installedAt": "2026-11-23T20:42:13Z",
+      "updatedAt": "2026-11-23T20:42:13Z"
+    }
+  }
+}
