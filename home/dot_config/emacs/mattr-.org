@@ -137,3 +137,13 @@ I am a vim refugee, so I'm putting evil mode in place because otherwise I will n
     (evil-set-initial-state 'eat-mode 'emacs)
     (evil-set-initial-state 'vterm-mode 'emacs))
 #+end_src
+
+** Rudimentary Git Support
+
+Add the most basic of git support with Magit. Borrowed from emacs-bedrock
+
+#+begin_src emacs-lisp :tangle "init.el"
+  (use-package magit
+    :ensure t
+    :bind (("C-x g" . magit-status)))
+#+end_src
