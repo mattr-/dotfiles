@@ -132,11 +132,12 @@ I am a vim refugee, so I'm putting evil mode in place because otherwise I will n
     :init
     (setq evil-respect-visual-line-mode t
           evil-undo-system 'undo-redo
-          evil-want-C-u-scroll t)
+          evil-want-C-u-scroll t
+          evil-want-keybinding nil)
     (defvar evil-mode-buffers '())
 
     :config
-    (evil-mode)
+    (evil-mode 1)
 
     ;; Let's try using insert mode by default for Magit git commit buffers
     (add-hook 'git-commit-setup-hook 'evil-insert-state)
@@ -144,6 +145,13 @@ I am a vim refugee, so I'm putting evil mode in place because otherwise I will n
     ;; emacs mode for terminal buffers
     (evil-set-initial-state 'eat-mode 'emacs)
     (evil-set-initial-state 'vterm-mode 'emacs))
+
+
+  (use-package evil-collection
+    :ensure t
+    :after evil
+    :config
+    (evil-collection-init))
 #+end_src
 
 ** Rudimentary Git Support
