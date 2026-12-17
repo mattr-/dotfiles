@@ -54,10 +54,18 @@ Then there are some garbage collection tweaks. Admittedly, I have simply cargo c
 
 ** Initial Colorscheme settings
 
-I'm a dark colorscheme guy, so here, we set some default dark colors because emacs will always load a light theme and I don't want a flashbang going off on my screen
+I'm a dark colorscheme guy, so here, we set some default dark colors
+because emacs will always load a light theme and I don't want a
+flashbang going off on my screen.
+
+This was previously setting face attributes, but an example from
+emacs-bedrock caused me to switch to using `initial-frame-alist` for
+this and also fixes the bug where these colors would take precedence
+over a theme that's loaded later during initialization
 
 #+begin_src emacs-lisp :tangle "early-init.el"
-(set-face-attribute 'default nil :background "#000000" :foreground "#ffffff")
+  (setq initial-frame-alist '((background-color . "#000000")
+                              (foreground-color . "#ffffff")))
 #+end_src
 
 
