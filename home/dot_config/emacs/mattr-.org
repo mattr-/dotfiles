@@ -79,7 +79,8 @@ Just gonna dump some settings I want in here
 Add a MELPA channel so I can install some packages from there
 
 #+begin_src emacs-lisp :tangle "init.el"
-(add-to-list 'package-archives '("melpa-snapshots" . "https://snapshots.melpa.org/packages/") t)
+  (with-eval-after-load 'package
+    (add-to-list 'package-archives '("melpa-snapshots" . "https://snapshots.melpa.org/packages/") t))
 #+end_src
 
 ** Themeing
