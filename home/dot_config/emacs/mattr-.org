@@ -85,6 +85,7 @@ Add a MELPA channel so I can install some packages from there
 
 ** Themeing
 Whether Terminal or GUI emacs, I want a good theme. doom-themes will work for now
+
 #+begin_src emacs-lisp :tangle "init.el"
 (use-package doom-themes
   :ensure t
@@ -97,10 +98,12 @@ Whether Terminal or GUI emacs, I want a good theme. doom-themes will work for no
     (doom-themes-org-config) ; improve org-mode native fontification
 )
 #+end_src
+
 ** Backups, Auto-saves, and Lock Files. Oh My!
 I've never been a huge fan of emacs backup system but will acknowledge
 that it's useful, so we're going to consolidate all the places where
 it will put backups and try it out.
+
 #+begin_src emacs-lisp :tangle "init.el"
   (let ((backup-dir (expand-file-name "backups/" user-emacs-directory))
         (auto-save-dir (expand-file-name "auto-save/" user-emacs-directory))
@@ -111,6 +114,7 @@ it will put backups and try it out.
           auto-save-file-name-transforms `((".*" ,auto-save-dir  t))
           lock-file-name-transforms `((".*" ,lock-dir t))))
 #+end_src
+
 ** Evil Mode
 
 I am a vim refugee, so I'm putting evil mode in place because otherwise I will not be able to use emacs.
