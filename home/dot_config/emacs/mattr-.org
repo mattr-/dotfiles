@@ -111,4 +111,25 @@ it will put backups and try it out.
           auto-save-file-name-transforms `((".*" ,auto-save-dir  t))
           lock-file-name-transforms `((".*" ,lock-dir t))))
 #+end_src
+** Evil Mode
+
+I am a vim refugee, so I'm putting evil mode in place because otherwise I will not be able to use emacs.
+#+begin_src emacs-lisp :tangle "init.el"
+  (use-package evil
+    :ensure t
+    :init
+    (setq evil-respect-visual-line-mode t
+          evil-undo-system 'undo-redo
+          evil-want-C-u-scroll t)
+    (defvar evil-mode-buffers '())
+
+    :config
+    (evil-mode)
+
+    ;; Let's try using insert mode by default for Magit git commit buffers
+    (add-hook 'git-commit-setup-hook 'evil-insert-state)
+
+    ;; emacs mode for terminal buffers
+    (evil-set-initial-state 'eat-mode 'emacs)
+    (evil-set-initial-state 'vterm-mode 'emacs))
 #+end_src
