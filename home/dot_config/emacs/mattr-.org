@@ -177,3 +177,13 @@ Add the most basic of git support with Magit. Borrowed from emacs-bedrock
     :ensure t
     :bind (("C-x g" . magit-status)))
 #+end_src
+** Mouse Changes
+
+If we have a graphical display (X11, Wayland, macOS), we'll enable shift clicking with the left mouse button and dragging the
+mouse to adjust the already selected region. We'll also turn on context menus on a right click
+
+#+begin_src emacs-lisp :tangle "init.el"
+  (when (display-graphic-p)
+    (mouse-shift-adjust-mode)
+    (context-menu-mode))
+#+end_src
