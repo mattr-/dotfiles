@@ -71,14 +71,28 @@ over a theme that's loaded later during initialization
 
 * == init.el ==
 
-Just gonna dump some settings I want in here
+An initial settings dump here, along with some extra comments, while I figure out how I want to break this out in to individual sections, if I even decide to do that at all.
+
 #+begin_src emacs-lisp :tangle "init.el"
-(fset 'yes-or-no-p 'y-or-n-p) ; `y` and `n` instead of `yes` and `no`
-(setq line-number-mode t) ;; line numbers in the status bar
-(setq column-number-mode t) ;; column numbers in the status bar
-(setq sentence-end-double-space nil) ;; single spaced sentences
-(show-paren-mode t) ;; highlight parens after you type/navigate over them
-(setq-default indent-tabs-mode nil) ;; Spaces for indentation by default
+  (fset 'yes-or-no-p 'y-or-n-p) ; `y` and `n` instead of `yes` and `no`
+  (setq line-number-mode t) ;; line numbers in the status bar
+  (setq column-number-mode t) ;; column numbers in the status bar
+  (setq sentence-end-double-space nil) ;; single spaced sentences
+  (show-paren-mode t) ;; highlight parens after you type/navigate over them
+  (setq-default indent-tabs-mode nil) ;; Spaces for indentation by default
+
+  ;; automatically re-read from disk
+  (setopt auto-revert-interval 5)
+  (setopt auto-revert-check-vc-info t)
+  (setopt auto-revert-avoid-polling t)
+  (global-auto-revert-mode)
+
+  ;; save minibuffer history
+  (savehist-mode)
+
+  ;; don't change point with the first click on macOS
+  (setopt ns-click-through nil)
+
 #+end_src
 
 
